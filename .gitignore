@@ -1,0 +1,61 @@
+# Unity : dossiers générés automatiquement (très lourds, recréés à l'ouverture)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Fichiers générés par les IDE
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+
+# Séances enregistrées (un exemple est gardé dans Docs/)
+/SessionLogs/
+
+# Configuration locale du MCP (chemin propre à cette machine)
+.mcp.json
+
+# Contenu du modèle « Get Started » de Unity : pas utilisé par le prototype
+# (gardé sur ce PC, mais pas publié)
+/Assets/Audio/
+/Assets/Audio.meta
+/Assets/Materials/
+/Assets/Materials.meta
+/Assets/Prefabs/
+/Assets/Prefabs.meta
+/Assets/Skyboxes/
+/Assets/Skyboxes.meta
+/Assets/SourceFiles/
+/Assets/SourceFiles.meta
+/Assets/Tutorials/
+/Assets/Tutorials.meta
+/Assets/UI/
+/Assets/UI.meta
+/Assets/VFX/
+/Assets/VFX.meta
+/Assets/Scenes/GetStarted_Scene/
+/Assets/Scenes/GetStarted_Scene.meta
+/Assets/Scenes/GetStarted_Scene.unity
+/Assets/Scenes/GetStarted_Scene.unity.meta
+
+# Fichiers temporaires de Claude (diagnostic, pilote automatique)
+/Assets/WalkFeedback/Editor/
+/Assets/WalkFeedback/Editor.meta
+
+# Notes de travail personnelles pour Claude (contiennent des infos privées)
+CLAUDE.md
+
+# Python
+__pycache__/
