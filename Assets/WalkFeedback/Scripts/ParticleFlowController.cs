@@ -19,7 +19,7 @@ public class ParticleFlowController : MonoBehaviour
     [SerializeField] float aheadDistance = 2f;
 
     ParticleSystem particles;
-    float flow; // vitesse actuelle du flux le long du couloir (m/s), + = vers l'avant
+    float flow; // vitesse actuelle du flux dans la direction du regard (m/s), + = vers l'avant
 
     void Start()
     {
@@ -30,9 +30,11 @@ public class ParticleFlowController : MonoBehaviour
 
     void Update()
     {
-        // 1) Le nuage suit l'utilisateur (seulement en z, le long du couloir).
-        Vector3 head = tracker.HeadPosition;
-        transform.position = new Vector3(0f, 1.2f, head.z + aheadDistance);
+        // 1) Le nuage reste devant l'utilisateur et tourne avec son regard.
+        Vector3 forward = tracker.HeadForward;
+        Vector3 center = tracker.HeadPosition + forward * aheadDistance;
+        transform.position = new Vector3(center.x, 1.2f, center.z);
+        transform.rotation = Quaternion.LookRotation(forward);
 
         // 2) Flux voulu : proportionnel à l'écart entre la vitesse cible et la vitesse réelle.
         float wanted = 0f;
@@ -42,7 +44,8 @@ public class ParticleFlowController : MonoBehaviour
 
         // 3) On applique le flux et la couleur au système de particules.
         var velocity = particles.velocityOverLifetime;
-        velocity.z = new ParticleSystem.MinMaxCurve(flow);
+        velocity.x = new ParticleSystem.MinMaxCurve(forward.x * flow);
+        velocity.z = new ParticleSystem.MinMaxCurve(forward.z * flow);
 
         var main = particles.main;
         main.startColor = feedback.CurrentColor;

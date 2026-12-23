@@ -529,7 +529,10 @@ MonoBehaviour:
   tracker: {fileID: 334341988}
   feedback: {fileID: 334341987}
   session: {fileID: 334341990}
+  steps: {fileID: 334341994}
   speedControl: {fileID: 334341989}
+  rooms: {fileID: 0}
+  route: {fileID: 0}
   speedText: {fileID: 1829978816}
   infoText: {fileID: 509892906}
   messageDuration: 2
@@ -762,6 +765,8 @@ GameObject:
   - component: {fileID: 334341990}
   - component: {fileID: 334341991}
   - component: {fileID: 334341989}
+  - component: {fileID: 334341994}
+  - component: {fileID: 334341995}
   m_Layer: 0
   m_Name: WalkFeedback
   m_TagString: Untagged
@@ -830,6 +835,7 @@ MonoBehaviour:
   - 1.4
   - 1.8
   startPreset: 2
+  turnSpeed: 90
 --- !u!114 &334341990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -844,6 +850,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WalkSession
   tracker: {fileID: 334341988}
   feedback: {fileID: 334341987}
+  steps: {fileID: 334341994}
+  route: {fileID: 0}
   startZ: 2
   finishZ: 28
 --- !u!114 &334341991
@@ -861,6 +869,9 @@ MonoBehaviour:
   tracker: {fileID: 334341988}
   feedback: {fileID: 334341987}
   session: {fileID: 334341990}
+  steps: {fileID: 334341994}
+  rooms: {fileID: 0}
+  route: {fileID: 0}
   samplesPerSecond: 10
   folderName: SessionLogs
 --- !u!82 &334341992
@@ -975,6 +986,44 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &334341994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 334341986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f226b58f686112488dab8fd17e66c6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StepDetector
+  tracker: {fileID: 334341988}
+  fastTime: 0.04
+  slowTime: 0.6
+  threshold: 0.004
+  minInterval: 0.25
+  maxInterval: 1.5
+  minSpeed: 0.2
+  window: 6
+--- !u!114 &334341995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 334341986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae303a7dd5111db41bb75f115a03209f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimulatedGait
+  tracker: {fileID: 334341988}
+  cameraOffset: {fileID: 1098392321}
+  amplitude: 0.02
+  baseLength: 0.35
+  lengthPerSpeed: 0.3
+  irregularity: 5
 --- !u!1 &509892904
 GameObject:
   m_ObjectHideFlags: 0
@@ -1063,9 +1112,9 @@ MonoBehaviour:
   m_fontSize: 26
   m_fontSizeBase: 26
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 14
+  m_fontSizeMax: 26
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -3899,6 +3948,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3904471525139099824, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -3907,6 +3960,11 @@ PrefabInstance:
       addedObject: {fileID: 231759181}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+--- !u!4 &1098392321 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1680501587, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 1098392320}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1177570035
 GameObject:
   m_ObjectHideFlags: 0

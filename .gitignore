@@ -56,6 +56,8 @@
 
 # Notes de travail personnelles pour Claude (contiennent des infos privées)
 CLAUDE.md
+AGENTS.md
+/.codex/
 
 # Python
 __pycache__/

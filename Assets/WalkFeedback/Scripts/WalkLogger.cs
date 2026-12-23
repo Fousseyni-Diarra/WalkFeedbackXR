@@ -10,6 +10,13 @@ public class WalkLogger : MonoBehaviour
     [SerializeField] WalkSpeedTracker tracker;
     [SerializeField] SpeedFeedback feedback;
     [SerializeField] WalkSession session;
+    [SerializeField] StepDetector steps;
+    [Tooltip("Maison seulement (laisser vide dans le couloir).")]
+    [SerializeField] RoomTracker rooms;
+    [Tooltip("Maison seulement (laisser vide dans le couloir).")]
+    [SerializeField] RouteGuide route;
+    [Tooltip("Maison seulement (laisser vide dans le couloir).")]
+    [SerializeField] ScenarioManager scenario;
     [Tooltip("Nombre de lignes par seconde.")]
     [SerializeField] float samplesPerSecond = 10f;
     [Tooltip("Dossier (à côté du dossier Assets) où ranger les fichiers.")]
@@ -34,14 +41,20 @@ public class WalkLogger : MonoBehaviour
         FilePath = Path.Combine(folder, "walk_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".csv");
 
         writer = new StreamWriter(FilePath);
-        writer.WriteLine("time_s,x,y,z,speed_mps,raw_speed_mps,distance_m,zone,target_min,target_max,margin,session,event");
+        writer.WriteLine("time_s,x,y,z,speed_mps,raw_speed_mps,distance_m,zone,target_min,target_max,margin,session,event,room,steps,cadence_spm,step_length_m,level");
         Debug.Log("WalkLogger : enregistrement dans " + FilePath);
+
+        if (steps == null) steps = FindAnyObjectByType<StepDetector>();
 
         // On écoute les événements pour les écrire tout de suite.
         session.Started += () => WriteRow("start");
         session.Finished += () => WriteRow("finish");
         feedback.ZoneChanged += zone => WriteRow("zone:" + zone);
+        steps.Stepped += () => WriteRow("step");
         ObstacleZone.Passed += OnObstaclePassed;
+        FurnitureContact.Touched += OnFurnitureTouched;
+        if (rooms != null) rooms.RoomChanged += room => WriteRow("room:" + room);
+        if (route != null) route.Reached += point => WriteRow("checkpoint:" + point);
     }
 
     void Update()
@@ -58,6 +71,8 @@ public class WalkLogger : MonoBehaviour
         WriteRow("obstacle:" + obstacle.ObstacleName + ":" + (touched ? "touche" : "franchi"));
     }
 
+    void OnFurnitureTouched(string label) { WriteRow("contact:" + label); }
+
     void WriteRow(string evt)
     {
         if (writer == null) return;
@@ -71,7 +86,11 @@ public class WalkLogger : MonoBehaviour
             feedback.MinSpeed.ToString("F2", Dot), feedback.MaxSpeed.ToString("F2", Dot),
             feedback.Margin.ToString("F2", Dot),
             session.CurrentState,
-            evt));
+            evt,
+            rooms != null ? rooms.CurrentRoom : "",
+            steps.StepCount,
+            steps.Cadence.ToString("F1", Dot), steps.StepLength.ToString("F3", Dot),
+            scenario != null ? ScenarioManager.Level.ToString() : ""));
         if (evt != "") writer.Flush(); // on sauvegarde tout de suite les événements
     }
 
@@ -79,6 +98,7 @@ public class WalkLogger : MonoBehaviour
     void OnDestroy()
     {
         ObstacleZone.Passed -= OnObstaclePassed;
+        FurnitureContact.Touched -= OnFurnitureTouched;
         if (writer != null)
         {
             writer.Close();

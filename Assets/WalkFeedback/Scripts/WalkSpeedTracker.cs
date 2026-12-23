@@ -22,6 +22,18 @@ public class WalkSpeedTracker : MonoBehaviour
     public float Distance { get; private set; }  // distance totale, en m
     public Vector3 HeadPosition => head != null ? head.position : Vector3.zero;
 
+    // Direction du regard, à plat (sans monter ni descendre).
+    public Vector3 HeadForward
+    {
+        get
+        {
+            if (head == null) return Vector3.forward;
+            Vector3 f = head.forward;
+            f.y = 0f;
+            return f.sqrMagnitude > 0.001f ? f.normalized : Vector3.forward;
+        }
+    }
+
     Vector3 lastPosition;   // position au sol lors de la mesure précédente
     bool hasLastPosition;   // faux tant qu'on n'a pas encore de première mesure
     float timer;            // temps écoulé depuis la mesure précédente
